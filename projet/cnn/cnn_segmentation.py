@@ -12,16 +12,21 @@ Données attendues, un dossier par courbe :
          {"motif": "CHOC",   "t_debut": 13.4, "t_fin": 14.7}]
     Temps en ns. Un point qui n'est dans aucune zone reçoit le motif "RIEN".
 
-Lancement :  python cnn_segmentation.py --dossier-res ../../../RES   (options : --epochs 200  --sans-canal-temps)
+Lancement :  python cnn_segmentation.py      (lit ./RES ; options : --dossier-res  --epochs 200  --sans-canal-temps)
+Pour le CAS 1, les zones.json s'ajoutent au RES existant avec :  python nucknuck_Choc_CAS1.py --zones-seulement
 """
 import argparse
 import json
 from pathlib import Path
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")            # on enregistre les figures sans ouvrir de fenêtre
+import matplotlib.pyplot as plt
 import keras
 from keras import layers
 
-NB_POINTS = 1024        # doit être divisible par 16 (4 réductions par 2 dans le U-Net)
+DOSSIER_SCRIPT = Path(__file__).resolve().parent
+NB_POINTS = 1024       # doit être divisible par 16 (4 réductions par 2 dans le U-Net)
 MOTIF_VIDE = "RIEN"
 GRAINE = 42
 keras.utils.set_random_seed(GRAINE)
@@ -128,13 +133,33 @@ def construire_unet(nb_canaux, nb_motifs):
     return modele
 
 
+def tracer_loss(historique, fichier):
+    """Courbe de loss (entraînement et validation) au fil des époques."""
+    epoques = np.arange(1, len(historique["loss"]) + 1)
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.plot(epoques, historique["loss"], lw=2, label="Entraînement")
+    ax.plot(epoques, historique["val_loss"], lw=2, ls="--", label="Validation")
+    meilleure = int(np.argmin(historique["val_loss"])) + 1
+    ax.axvline(meilleure, color="grey", lw=1, ls=":", label=f"Meilleure époque ({meilleure})")
+    ax.set_yscale("log")
+    ax.set_xlabel("Époque")
+    ax.set_ylabel("Loss (entropie croisée pondérée)")
+    ax.set_title("Apprentissage du U-Net")
+    ax.grid(alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(fichier, dpi=150)
+    plt.close(fig)
+    print(f"Courbe de loss : {fichier}")
+
+
 # ==============================================================================
 # 3. PROGRAMME PRINCIPAL : entraînement, puis sortie du U-Net sur le jeu de test
 # ==============================================================================
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dossier-res", type=Path, required=True)
-    parser.add_argument("--dossier-sortie", type=Path, default=Path("./resultats_unet"))
+    parser.add_argument("--dossier-res", type=Path, default=DOSSIER_SCRIPT / "RES")
+    parser.add_argument("--dossier-sortie", type=Path, default=DOSSIER_SCRIPT / "resultats_unet")
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--sans-canal-temps", action="store_true",
                         help="le réseau ne reconnaît alors les motifs que par leur FORME, pas par leur position")
@@ -164,7 +189,7 @@ def main():
     # --- U-Net ---
     modele = construire_unet(X.shape[-1], len(motifs))
     print(f"U-Net 1D : {modele.count_params():,} paramètres")
-    modele.fit(
+    hist = modele.fit(
         X[i_tr], L[i_tr], sample_weight=SW[i_tr],
         validation_data=(X[i_va], L[i_va], SW[i_va]),
         epochs=args.epochs, batch_size=16, verbose=2,
@@ -173,6 +198,7 @@ def main():
             keras.callbacks.ReduceLROnPlateau(monitor="val_loss", patience=8, factor=0.5, min_lr=1e-5, verbose=1),
         ],
     )
+    tracer_loss(hist.history, args.dossier_sortie / "loss.png")
 
     # --- Sortie : un motif par point ---
     probas = modele.predict(X[i_te], verbose=0)            # (N_test, NB_POINTS, nb_motifs)

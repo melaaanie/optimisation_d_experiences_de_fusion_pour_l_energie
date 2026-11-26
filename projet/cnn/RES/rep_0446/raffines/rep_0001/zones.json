@@ -1,0 +1,32 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.0,
+    "t_fin": 0.4000000000000001
+  },
+  {
+    "motif": "RAMPE_PIED",
+    "t_debut": 2.5,
+    "t_fin": 6.5
+  },
+  {
+    "motif": "KIDDER",
+    "t_debut": 6.5,
+    "t_fin": 11.650073156421053
+  },
+  {
+    "motif": "PLATEAU_FIN",
+    "t_debut": 11.650073156421053,
+    "t_fin": 13.327922926305378
+  },
+  {
+    "motif": "PALIER_AVT_CHOC",
+    "t_debut": 13.327922926305378,
+    "t_fin": 13.513273212101266
+  },
+  {
+    "motif": "CHOC",
+    "t_debut": 13.513273212101266,
+    "t_fin": 13.630035951834241
+  }
+]

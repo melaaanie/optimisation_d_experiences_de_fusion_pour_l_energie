@@ -261,6 +261,34 @@ def echantillonner_parametres(centre, nombre, amplitudes, graine):
     raise ValueError("Plages de variation incompatibles : réduire les amplitudes.")
 
 
+def zones_cas1(params):
+    """
+    Zones (motif, début, fin en ns) d'une courbe du CAS 1, avec les mêmes limites que nucknuck().
+    C'est ce fichier zones.json que lit le U-Net : il ne connaît rien d'autre du CAS 1.
+    Entre la fin du picket et le début de la rampe, aucune zone -> motif RIEN pour le U-Net.
+    """
+    p = params
+    zones = [("PICKET", p["t_ini"], p["t_picket"]),
+             ("RAMPE_PIED", p["t_plateau"], p["t_foot"]),
+             ("KIDDER", p["t_foot"], p["t_debut_plateau_fin"]),
+             ("PLATEAU_FIN", p["t_debut_plateau_fin"], p["t_plateau_fin"]),
+             ("PALIER_AVT_CHOC", p["t_plateau_fin"], p["t_plateau_choc"]),
+             ("CHOC", p["t_plateau_choc"], p["t_fin"])]
+    return [{"motif": m, "t_debut": float(a), "t_fin": float(b)} for m, a, b in zones]
+
+
+def ecrire_zones(dossier, params):
+    (dossier / "zones.json").write_text(json.dumps(zones_cas1(params), indent=2), encoding="utf-8")
+
+
+def ecrire_zones_dans_res():
+    """Ajoute zones.json à côté de chaque parametres.json de RES, sans régénérer les courbes."""
+    fichiers = sorted(DOSSIER_RES.rglob("parametres.json"))
+    for f in fichiers:
+        ecrire_zones(f.parent, json.loads(f.read_text(encoding="utf-8")))
+    print(f"{len(fichiers)} fichiers zones.json écrits dans {DOSSIER_RES}")
+
+
 def sauvegarder_profil(dossier, params):
     valeurs = nucknuck(tuple(params[nom] for nom in ORDRE_PARAMETRES))
     if not np.isfinite(valeurs).all() or np.min(valeurs) < 0:
@@ -271,6 +299,7 @@ def sauvegarder_profil(dossier, params):
     (dossier / "parametres.json").write_text(
         json.dumps(params, indent=2), encoding="utf-8"
     )
+    ecrire_zones(dossier, params)
 
 
 def main(nb_grossiers=NB_PROFILS_GROSSIERS, nb_raffines=NB_PROFILS_RAFFINES):
@@ -304,6 +333,7 @@ def main(nb_grossiers=NB_PROFILS_GROSSIERS, nb_raffines=NB_PROFILS_RAFFINES):
     (parent_reference / "parametres.json").write_text(
         json.dumps(centre, indent=2), encoding="utf-8"
     )
+    ecrire_zones(parent_reference, centre)
     for j, variante in enumerate(raffines_reference, 1):
         sauvegarder_profil(parent_reference / "raffines" / f"rep_{j:04d}", variante)
     print(f"  Référence initiale + {nb_raffines} variantes fines terminées", flush=True)
@@ -334,5 +364,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Génération grossière puis raffinée CAS1.")
     parser.add_argument("--grossiers", type=int, default=NB_PROFILS_GROSSIERS)
     parser.add_argument("--raffines", type=int, default=NB_PROFILS_RAFFINES)
+    parser.add_argument("--zones-seulement", action="store_true",
+                        help="ajouter zones.json au RES existant, sans régénérer les courbes")
     args = parser.parse_args()
-    main(args.grossiers, args.raffines)
+    if args.zones_seulement:
+        ecrire_zones_dans_res()
+    else:
+        main(args.grossiers, args.raffines)
