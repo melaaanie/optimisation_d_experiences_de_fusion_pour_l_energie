@@ -1,0 +1,43 @@
+{
+  "reference": "/net/netud/m/sguilpain/3A/Projetindus/shot_Choc_CAS1.dat",
+  "nb_grossiers": 500,
+  "nb_raffines": 2,
+  "nb_familles": 501,
+  "famille_reference": "rep_0000",
+  "graine": 42,
+  "unite_amplitudes": "pourcent",
+  "amplitudes_grossieres": {
+    "t_ini": 0,
+    "t_fin": 10,
+    "t_picket": 0,
+    "p_picket": 0,
+    "t_foot": 0,
+    "t_plateau": 0,
+    "p_plateau": 20.0,
+    "t_kidder": 30.0,
+    "p_kidder": 100.0,
+    "t_debut_plateau_fin": 20.0,
+    "t_plateau_fin": 5.0,
+    "p_plateau_fin": 100.0,
+    "p_plateau_avt_choc": 20.0,
+    "t_plateau_choc": 5.0,
+    "p_plateau_choc": 60.0
+  },
+  "amplitudes_raffinees": {
+    "t_ini": 0,
+    "t_fin": 2,
+    "t_picket": 0,
+    "p_picket": 0,
+    "t_foot": 0,
+    "t_plateau": 0,
+    "p_plateau": 5.0,
+    "t_kidder": 5.0,
+    "p_kidder": 20.0,
+    "t_debut_plateau_fin": 5.0,
+    "t_plateau_fin": 1.0,
+    "p_plateau_fin": 20.0,
+    "p_plateau_avt_choc": 5.0,
+    "t_plateau_choc": 2.0,
+    "p_plateau_choc": 20.0
+  }
+}
