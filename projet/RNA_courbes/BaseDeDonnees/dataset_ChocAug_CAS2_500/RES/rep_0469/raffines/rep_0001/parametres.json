@@ -1,0 +1,17 @@
+{
+  "t_ini": 0.0,
+  "t_fin": 14.995745,
+  "t_picket": 0.4034034000000001,
+  "p_picket": 5.0,
+  "t_plateau": 2.513514,
+  "t_foot": 6.46997,
+  "p_plateau": 1.0,
+  "t_kidder": 9.6215575,
+  "p_kidder": 3.0318718393090487,
+  "t_debut_plateau_fin": 11.426834771807734,
+  "t_plateau_fin": 12.2495,
+  "p_plateau_fin": 100.79063809020276,
+  "p_plateau_avt_choc": 55.725163967825374,
+  "t_plateau_choc": 14.406154999999998,
+  "p_plateau_choc": 177.9304826236215
+}

@@ -1,5 +1,4 @@
-
-# generateur_profils_laser.py
+# CVAE classique : couches Dense, Beta_KL constant.
 
 import os
 import numpy as np
@@ -14,8 +13,9 @@ import matplotlib.pyplot as plt
 # ============================================================
 
 _DOSSIER = os.path.dirname(os.path.abspath(__file__))
-FICHIER_DATASET = os.path.join(_DOSSIER, "BaseDeDonnees", "dataset_Choc_CAS1", "dataset_Choc_CAS1.npy")
-DOSSIER_SORTIE = os.path.join(_DOSSIER, "modele_laser")
+_RACINE = os.path.dirname(_DOSSIER)
+FICHIER_DATASET = os.path.join(_RACINE, "BaseDeDonnees", "dataset_Choc_CAS1_500", "dataset_Choc_CAS1.npy")
+DOSSIER_SORTIE = os.path.join(_DOSSIER, "resultats")
 
 FICHIER_MODELE = os.path.join(DOSSIER_SORTIE, "cvae_laser.keras")
 FICHIER_GENERES = os.path.join(DOSSIER_SORTIE, "profils_generes.npy")
@@ -27,7 +27,9 @@ LATENT_DIM = 16
 BATCH_SIZE = 128
 EPOCHS = 300
 LEARNING_RATE = 1e-3
-BETA_KL = 1e-3
+BETA_KL = 1e-4
+
+ECHELLE = 720.0         # puissance max du dataset (TW)
 
 NB_GENERATIONS = 50
 INDICE_GROUPE = 0
@@ -142,6 +144,7 @@ def construire_cvae():
     x = layers.Concatenate()(
         [original_input, modified_input]
     )
+    x = layers.Rescaling(1.0 / ECHELLE)(x)      # ← ajout
 
     x = layers.Dense(512, activation="relu")(x)
     x = layers.Dense(256, activation="relu")(x)
@@ -194,19 +197,22 @@ def construire_cvae():
         name="latent"
     )
 
+    condition_norm = layers.Rescaling(1.0 / ECHELLE)(condition_input)   # ← ajout
     x = layers.Concatenate()(
-        [condition_input, latent_input]
+        [condition_norm, latent_input]          # ← condition_norm au lieu de condition_input
     )
 
     x = layers.Dense(128, activation="relu")(x)
     x = layers.Dense(256, activation="relu")(x)
     x = layers.Dense(512, activation="relu")(x)
 
-    output = layers.Dense(
+    ecart = layers.Dense(
         NB_POINTS,
         activation="linear",
-        name="profil_genere"
+        name="ecart_normalise"
     )(x)
+    ecart_tw = layers.Rescaling(ECHELLE)(ecart)
+    output = layers.Add(name="profil_genere")([condition_input, ecart_tw])
 
     decodeur = keras.Model(
         [condition_input, latent_input],
@@ -223,7 +229,7 @@ def construire_cvae():
             super().__init__(name="cvae_laser")
             self.encodeur = encodeur
             self.decodeur = decodeur
-            self.beta_kl = BETA_KL
+            self.beta_kl = tf.Variable(BETA_KL, trainable=False) 
 
             self.loss_tracker = keras.metrics.Mean(
                 name="loss"
@@ -256,7 +262,7 @@ def construire_cvae():
 
                 reconstruction_loss = tf.reduce_mean(
                     tf.reduce_mean(
-                        tf.square(modified - reconstruction),
+                        tf.square((modified - reconstruction) / ECHELLE),
                         axis=-1
                     )
                 )
@@ -301,7 +307,7 @@ def construire_cvae():
 
             reconstruction_loss = tf.reduce_mean(
                 tf.reduce_mean(
-                    tf.square(modified - reconstruction),
+                    tf.square((modified - reconstruction) / ECHELLE),
                     axis=-1
                 )
             )
@@ -393,6 +399,14 @@ def entrainer(cvae, x_original, x_modified):
         epochs=EPOCHS,
         batch_size=BATCH_SIZE,
         shuffle=True,
+        callbacks=[
+            keras.callbacks.EarlyStopping(
+                monitor="val_loss",
+                patience=100,
+                restore_best_weights=True,
+                verbose=1
+            ),
+        ],
         verbose=1
     )
 
@@ -705,9 +719,6 @@ def main():
     )
 
     # Sauvegarder les modèles
-    # MODIF RNA_Basique : avec Keras 3, cvae.save() plante (pas de get_config),
-    # ce qui arrêtait le script avant la comparaison. On garde la sauvegarde
-    # d'origine quand elle marche, sinon on enregistre seulement les poids.
     try:
         cvae.save(FICHIER_MODELE)
         fichier_sauve = FICHIER_MODELE
@@ -726,7 +737,7 @@ def main():
         os.path.join(DOSSIER_SORTIE, "decodeur.keras")
     )
 
-    print(f"\nModèle sauvegardé : {fichier_sauve}")   # MODIF RNA_Basique
+    print(f"\nModèle sauvegardé : {fichier_sauve}")
 
     # --------------------------------------------------------
     # Comparaison sur un groupe jamais vu pendant l'entraînement
