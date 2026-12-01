@@ -1,0 +1,5 @@
+beta;rmse_moyenne_famille;rmse_ecart_type_famille;rmse_moyenne_toutes;rmse_ecart_type_toutes;epochs_effectuees
+1e-03;11.387;50.652;8.474;27.620;156
+1e-04;8.811;17.178;8.824;9.024;260
+1e-05;12.899;21.445;10.044;10.577;300
+1e-06;15.734;29.841;11.314;15.611;264
