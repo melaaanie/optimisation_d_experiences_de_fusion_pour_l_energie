@@ -1,0 +1,33 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.0,
+    "t_fin": 0.5,
+    "t_centre": 0.25,
+    "p_max": 15.0,
+    "fwhm": 0.22,
+    "m": 2.5
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 1.5,
+    "t_fin": 5.0,
+    "p_debut": 0.0,
+    "p_fin": 10.0
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 5.0,
+    "t_fin": 7.0,
+    "p_debut": 10.0,
+    "p_fin": 60.0
+  },
+  {
+    "motif": "DEMI_GAUSSIENNE",
+    "t_debut": 7.0,
+    "t_fin": 10.0,
+    "p_debut": 60.0,
+    "p_fin": 250.0,
+    "m": 3.0
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.0,
+    "t_fin": 0.49915
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 1.50184,
+    "t_fin": 5.00543
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 5.00543,
+    "t_fin": 7.00374
+  },
+  {
+    "motif": "DEMI_GAUSSIENNE",
+    "t_debut": 7.00374,
+    "t_fin": 9.99684
+  }
+]

@@ -1,0 +1,303 @@
+{
+  "nb_courbes": 200,
+  "bruit": 0.01,
+  "graine": 2026,
+  "zones": {
+    "zone en trop (1 zone coupée en 2)": 92,
+    "exacte": 102,
+    "bon nombre de zones, mauvais motif": 4,
+    "zone manquée (2 zones fusionnées)": 2
+  },
+  "parametres": {
+    "DEMI_GAUSSIENNE.m (%)": {
+      "mediane": 5.463,
+      "p90": 63.757,
+      "n": 35
+    },
+    "DEMI_GAUSSIENNE.p_debut (%)": {
+      "mediane": 2.86,
+      "p90": 28.795,
+      "n": 35
+    },
+    "DEMI_GAUSSIENNE.p_fin (%)": {
+      "mediane": 0.522,
+      "p90": 7.585,
+      "n": 35
+    },
+    "DEMI_GAUSSIENNE.t_debut (ps)": {
+      "mediane": 76.884,
+      "p90": 500.57,
+      "n": 35
+    },
+    "DEMI_GAUSSIENNE.t_fin (ps)": {
+      "mediane": 12.203,
+      "p90": 287.39,
+      "n": 35
+    },
+    "DROITE.p_debut (%)": {
+      "mediane": 3.399,
+      "p90": 31.842,
+      "n": 87
+    },
+    "DROITE.p_fin (%)": {
+      "mediane": 3.713,
+      "p90": 23.537,
+      "n": 87
+    },
+    "DROITE.t_debut (ps)": {
+      "mediane": 47.252,
+      "p90": 153.366,
+      "n": 87
+    },
+    "DROITE.t_fin (ps)": {
+      "mediane": 37.231,
+      "p90": 144.654,
+      "n": 87
+    },
+    "KIDDER.p_debut (%)": {
+      "mediane": 2.272,
+      "p90": 16.506,
+      "n": 64
+    },
+    "KIDDER.p_fin (%)": {
+      "mediane": 5.223,
+      "p90": 30.477,
+      "n": 64
+    },
+    "KIDDER.t_debut (ps)": {
+      "mediane": 106.549,
+      "p90": 561.282,
+      "n": 64
+    },
+    "KIDDER.t_fin (ps)": {
+      "mediane": 16.51,
+      "p90": 112.631,
+      "n": 64
+    },
+    "PICKET.fwhm (%)": {
+      "mediane": 6.063,
+      "p90": 47.017,
+      "n": 95
+    },
+    "PICKET.m (%)": {
+      "mediane": 24.079,
+      "p90": 68.931,
+      "n": 95
+    },
+    "PICKET.p_max (%)": {
+      "mediane": 3.962,
+      "p90": 30.77,
+      "n": 95
+    },
+    "PICKET.t_centre (ps)": {
+      "mediane": 2.142,
+      "p90": 16.122,
+      "n": 95
+    },
+    "PICKET.t_debut (ps)": {
+      "mediane": 58.983,
+      "p90": 205.442,
+      "n": 95
+    },
+    "PICKET.t_fin (ps)": {
+      "mediane": 84.997,
+      "p90": 227.082,
+      "n": 95
+    },
+    "PLATEAU.p (%)": {
+      "mediane": 0.311,
+      "p90": 8.044,
+      "n": 188
+    },
+    "PLATEAU.t_debut (ps)": {
+      "mediane": 3.078,
+      "p90": 66.5,
+      "n": 188
+    },
+    "PLATEAU.t_fin (ps)": {
+      "mediane": 2.16,
+      "p90": 166.039,
+      "n": 188
+    }
+  },
+  "r2": {
+    "mediane": 0.9998834830880927,
+    "p10": 0.9995812931845515,
+    "min": 0.9925203575522477
+  },
+  "rmse_pct": {
+    "mediane": 0.28216464864498436,
+    "p90": 0.532643750665989,
+    "max": 2.2816209418281024
+  },
+  "pires_cas": [
+    {
+      "i": 47,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.9925203575522477,
+      "vrais": [
+        "PICKET",
+        "KIDDER",
+        "KIDDER"
+      ],
+      "trouves": [
+        "PLATEAU",
+        "PICKET",
+        "KIDDER",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 5,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.994472319157554,
+      "vrais": [
+        "PICKET",
+        "KIDDER"
+      ],
+      "trouves": [
+        "PLATEAU",
+        "PLATEAU",
+        "PICKET",
+        "PLATEAU",
+        "PLATEAU",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 137,
+      "erreur": "exacte",
+      "r2": 0.9969230648703545,
+      "vrais": [
+        "PICKET",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 23,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.9970956841690194,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "DROITE",
+        "DROITE",
+        "KIDDER",
+        "KIDDER"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "PLATEAU",
+        "DROITE",
+        "PLATEAU",
+        "KIDDER",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 56,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.9972798674939162,
+      "vrais": [
+        "PICKET",
+        "KIDDER"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "PLATEAU",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 159,
+      "erreur": "zone manquée (2 zones fusionnées)",
+      "r2": 0.9975004887844681,
+      "vrais": [
+        "PICKET",
+        "KIDDER",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 79,
+      "erreur": "exacte",
+      "r2": 0.9988618696154519,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "KIDDER"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 24,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.9988980831765615,
+      "vrais": [
+        "PICKET",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE"
+      ]
+    },
+    {
+      "i": 116,
+      "erreur": "zone en trop (1 zone coupée en 2)",
+      "r2": 0.9989953272001123,
+      "vrais": [
+        "PICKET",
+        "DROITE",
+        "DROITE",
+        "DROITE"
+      ],
+      "trouves": [
+        "PICKET",
+        "DROITE",
+        "DROITE",
+        "DROITE",
+        "DROITE",
+        "DROITE"
+      ]
+    },
+    {
+      "i": 177,
+      "erreur": "exacte",
+      "r2": 0.9992576867535048,
+      "vrais": [
+        "PICKET",
+        "DROITE",
+        "DROITE",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "DROITE",
+        "DROITE",
+        "PLATEAU"
+      ]
+    }
+  ]
+}

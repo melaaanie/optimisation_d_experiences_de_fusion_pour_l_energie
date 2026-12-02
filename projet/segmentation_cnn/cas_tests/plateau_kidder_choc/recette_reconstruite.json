@@ -1,0 +1,44 @@
+{
+  "shot": "shot.dat",
+  "rmse_TW": 0.0349,
+  "r2": 1.0,
+  "lissage_ns": 0.07105,
+  "recette": [
+    {
+      "motif": "PICKET",
+      "t_debut": 0.00105,
+      "t_fin": 0.50156,
+      "t_centre": 0.24998,
+      "p_max": 7.95385,
+      "fwhm": 0.2015,
+      "m": 2.02278
+    },
+    {
+      "motif": "PLATEAU",
+      "t_debut": 1.99998,
+      "t_fin": 5.50918,
+      "p": 1.99998
+    },
+    {
+      "motif": "KIDDER",
+      "t_debut": 5.50918,
+      "t_fin": 9.50163,
+      "p_debut": 2.02493,
+      "t_inter": 8.10427,
+      "p_inter": 22.00002,
+      "p_fin": 120.33624
+    },
+    {
+      "motif": "PLATEAU",
+      "t_debut": 9.50163,
+      "t_fin": 12.0,
+      "p": 120.00214
+    },
+    {
+      "motif": "PLATEAU",
+      "t_debut": 12.0,
+      "t_fin": 13.50001,
+      "p": 349.99928
+    }
+  ]
+}

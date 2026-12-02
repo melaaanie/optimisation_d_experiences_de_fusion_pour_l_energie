@@ -1,0 +1,27 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.0,
+    "t_fin": 0.45441
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 2.5529,
+    "t_fin": 6.50365
+  },
+  {
+    "motif": "KIDDER",
+    "t_debut": 6.50365,
+    "t_fin": 10.51104
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 10.51104,
+    "t_fin": 13.15043
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 13.15043,
+    "t_fin": 14.23445
+  }
+]

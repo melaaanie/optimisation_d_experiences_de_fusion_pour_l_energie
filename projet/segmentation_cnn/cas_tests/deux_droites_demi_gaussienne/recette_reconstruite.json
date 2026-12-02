@@ -1,0 +1,39 @@
+{
+  "shot": "shot.dat",
+  "rmse_TW": 0.0143,
+  "r2": 1.0,
+  "lissage_ns": 0.0706,
+  "recette": [
+    {
+      "motif": "PICKET",
+      "t_debut": 0.00102,
+      "t_fin": 0.50118,
+      "t_centre": 0.24999,
+      "p_max": 14.9656,
+      "fwhm": 0.22064,
+      "m": 2.51081
+    },
+    {
+      "motif": "DROITE",
+      "t_debut": 1.51031,
+      "t_fin": 5.0096,
+      "p_debut": 0.0295,
+      "p_fin": 10.02736
+    },
+    {
+      "motif": "DROITE",
+      "t_debut": 5.0096,
+      "t_fin": 7.00042,
+      "p_debut": 10.23942,
+      "p_fin": 60.01181
+    },
+    {
+      "motif": "DEMI_GAUSSIENNE",
+      "t_debut": 7.00042,
+      "t_fin": 10.0,
+      "p_debut": 60.00198,
+      "p_fin": 250.00308,
+      "m": 2.99944
+    }
+  ]
+}

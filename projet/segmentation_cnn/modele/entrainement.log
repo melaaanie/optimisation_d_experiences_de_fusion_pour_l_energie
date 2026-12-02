@@ -1,0 +1,100 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796232915.726953    8208 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796232918.518477    8208 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+6800 courbes d'entraînement | 1200 de validation
+U-Net : 1,038,823 paramètres
+Epoch 1/40
+E0000 00:00:1796232930.333386    8208 util.cc:131] oneDNN supports DT_INT32 only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+213/213 - 36s - 167ms/step - frontiere_loss: 0.7794 - loss: 1.4318 - motif_loss: 0.6511 - val_frontiere_loss: 0.8906 - val_loss: 2.8642 - val_motif_loss: 1.9754 - learning_rate: 0.0010
+Epoch 2/40
+213/213 - 28s - 131ms/step - frontiere_loss: 0.5563 - loss: 0.8130 - motif_loss: 0.2564 - val_frontiere_loss: 0.4978 - val_loss: 0.9290 - val_motif_loss: 0.4300 - learning_rate: 0.0010
+Epoch 3/40
+213/213 - 28s - 132ms/step - frontiere_loss: 0.5088 - loss: 0.7057 - motif_loss: 0.1966 - val_frontiere_loss: 0.4349 - val_loss: 0.5116 - val_motif_loss: 0.0757 - learning_rate: 0.0010
+Epoch 4/40
+213/213 - 27s - 128ms/step - frontiere_loss: 0.4819 - loss: 0.6353 - motif_loss: 0.1532 - val_frontiere_loss: 0.4442 - val_loss: 0.5378 - val_motif_loss: 0.0925 - learning_rate: 0.0010
+Epoch 5/40
+213/213 - 27s - 126ms/step - frontiere_loss: 0.4635 - loss: 0.5911 - motif_loss: 0.1274 - val_frontiere_loss: 0.4209 - val_loss: 0.5250 - val_motif_loss: 0.1028 - learning_rate: 0.0010
+Epoch 6/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4557 - loss: 0.5808 - motif_loss: 0.1249 - val_frontiere_loss: 0.3986 - val_loss: 0.4616 - val_motif_loss: 0.0625 - learning_rate: 0.0010
+Epoch 7/40
+213/213 - 27s - 128ms/step - frontiere_loss: 0.4438 - loss: 0.5483 - motif_loss: 0.1043 - val_frontiere_loss: 0.4125 - val_loss: 0.4799 - val_motif_loss: 0.0667 - learning_rate: 0.0010
+Epoch 8/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4423 - loss: 0.5526 - motif_loss: 0.1101 - val_frontiere_loss: 0.3992 - val_loss: 0.4641 - val_motif_loss: 0.0648 - learning_rate: 0.0010
+Epoch 9/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4288 - loss: 0.5169 - motif_loss: 0.0880 - val_frontiere_loss: 0.3884 - val_loss: 0.4463 - val_motif_loss: 0.0573 - learning_rate: 0.0010
+Epoch 10/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4245 - loss: 0.5082 - motif_loss: 0.0837 - val_frontiere_loss: 0.3951 - val_loss: 0.4545 - val_motif_loss: 0.0590 - learning_rate: 0.0010
+Epoch 11/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4161 - loss: 0.4880 - motif_loss: 0.0719 - val_frontiere_loss: 0.3921 - val_loss: 0.4447 - val_motif_loss: 0.0518 - learning_rate: 0.0010
+Epoch 12/40
+213/213 - 27s - 129ms/step - frontiere_loss: 0.4168 - loss: 0.4926 - motif_loss: 0.0757 - val_frontiere_loss: 0.3989 - val_loss: 0.4647 - val_motif_loss: 0.0651 - learning_rate: 0.0010
+Epoch 13/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4091 - loss: 0.4765 - motif_loss: 0.0674 - val_frontiere_loss: 0.3802 - val_loss: 0.4327 - val_motif_loss: 0.0516 - learning_rate: 0.0010
+Epoch 14/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.4060 - loss: 0.4698 - motif_loss: 0.0638 - val_frontiere_loss: 0.3958 - val_loss: 0.4936 - val_motif_loss: 0.0974 - learning_rate: 0.0010
+Epoch 15/40
+213/213 - 28s - 132ms/step - frontiere_loss: 0.4090 - loss: 0.4778 - motif_loss: 0.0687 - val_frontiere_loss: 0.3910 - val_loss: 0.4431 - val_motif_loss: 0.0519 - learning_rate: 0.0010
+Epoch 16/40
+213/213 - 27s - 126ms/step - frontiere_loss: 0.4013 - loss: 0.4624 - motif_loss: 0.0610 - val_frontiere_loss: 0.3787 - val_loss: 0.4232 - val_motif_loss: 0.0440 - learning_rate: 0.0010
+Epoch 17/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.3967 - loss: 0.4489 - motif_loss: 0.0522 - val_frontiere_loss: 0.3907 - val_loss: 0.4467 - val_motif_loss: 0.0551 - learning_rate: 0.0010
+Epoch 18/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.3958 - loss: 0.4506 - motif_loss: 0.0548 - val_frontiere_loss: 0.3821 - val_loss: 0.4301 - val_motif_loss: 0.0473 - learning_rate: 0.0010
+Epoch 19/40
+213/213 - 30s - 140ms/step - frontiere_loss: 0.3952 - loss: 0.4504 - motif_loss: 0.0551 - val_frontiere_loss: 0.3747 - val_loss: 0.4232 - val_motif_loss: 0.0480 - learning_rate: 0.0010
+Epoch 20/40
+213/213 - 29s - 134ms/step - frontiere_loss: 0.3871 - loss: 0.4336 - motif_loss: 0.0464 - val_frontiere_loss: 0.3687 - val_loss: 0.4118 - val_motif_loss: 0.0428 - learning_rate: 0.0010
+Epoch 21/40
+213/213 - 28s - 131ms/step - frontiere_loss: 0.3940 - loss: 0.4492 - motif_loss: 0.0552 - val_frontiere_loss: 0.3929 - val_loss: 0.4490 - val_motif_loss: 0.0556 - learning_rate: 0.0010
+Epoch 22/40
+213/213 - 30s - 139ms/step - frontiere_loss: 0.3895 - loss: 0.4401 - motif_loss: 0.0506 - val_frontiere_loss: 0.4039 - val_loss: 0.4593 - val_motif_loss: 0.0550 - learning_rate: 0.0010
+Epoch 23/40
+213/213 - 29s - 134ms/step - frontiere_loss: 0.3821 - loss: 0.4269 - motif_loss: 0.0448 - val_frontiere_loss: 0.3758 - val_loss: 0.4191 - val_motif_loss: 0.0429 - learning_rate: 0.0010
+Epoch 24/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.3859 - loss: 0.4344 - motif_loss: 0.0485 - val_frontiere_loss: 0.3750 - val_loss: 0.4266 - val_motif_loss: 0.0515 - learning_rate: 0.0010
+Epoch 25/40
+213/213 - 27s - 129ms/step - frontiere_loss: 0.3815 - loss: 0.4246 - motif_loss: 0.0431 - val_frontiere_loss: 0.3633 - val_loss: 0.4088 - val_motif_loss: 0.0449 - learning_rate: 0.0010
+Epoch 26/40
+213/213 - 27s - 127ms/step - frontiere_loss: 0.3743 - loss: 0.4108 - motif_loss: 0.0365 - val_frontiere_loss: 0.3622 - val_loss: 0.4016 - val_motif_loss: 0.0389 - learning_rate: 0.0010
+Epoch 27/40
+213/213 - 28s - 130ms/step - frontiere_loss: 0.3729 - loss: 0.4097 - motif_loss: 0.0368 - val_frontiere_loss: 0.3668 - val_loss: 0.4071 - val_motif_loss: 0.0396 - learning_rate: 0.0010
+Epoch 28/40
+213/213 - 30s - 139ms/step - frontiere_loss: 0.3700 - loss: 0.4052 - motif_loss: 0.0352 - val_frontiere_loss: 0.3890 - val_loss: 0.4474 - val_motif_loss: 0.0578 - learning_rate: 0.0010
+Epoch 29/40
+213/213 - 29s - 135ms/step - frontiere_loss: 0.3692 - loss: 0.4024 - motif_loss: 0.0331 - val_frontiere_loss: 0.3844 - val_loss: 0.4367 - val_motif_loss: 0.0521 - learning_rate: 0.0010
+Epoch 30/40
+213/213 - 30s - 139ms/step - frontiere_loss: 0.3738 - loss: 0.4134 - motif_loss: 0.0396 - val_frontiere_loss: 0.3943 - val_loss: 0.4591 - val_motif_loss: 0.0639 - learning_rate: 0.0010
+Epoch 31/40
+213/213 - 28s - 132ms/step - frontiere_loss: 0.3740 - loss: 0.4149 - motif_loss: 0.0409 - val_frontiere_loss: 0.3769 - val_loss: 0.4262 - val_motif_loss: 0.0488 - learning_rate: 0.0010
+Epoch 32/40
+213/213 - 31s - 146ms/step - frontiere_loss: 0.3595 - loss: 0.3870 - motif_loss: 0.0274 - val_frontiere_loss: 0.3524 - val_loss: 0.3889 - val_motif_loss: 0.0359 - learning_rate: 5.0000e-04
+Epoch 33/40
+213/213 - 30s - 140ms/step - frontiere_loss: 0.3505 - loss: 0.3717 - motif_loss: 0.0212 - val_frontiere_loss: 0.3548 - val_loss: 0.3875 - val_motif_loss: 0.0324 - learning_rate: 5.0000e-04
+Epoch 34/40
+213/213 - 29s - 137ms/step - frontiere_loss: 0.3448 - loss: 0.3633 - motif_loss: 0.0185 - val_frontiere_loss: 0.3583 - val_loss: 0.3914 - val_motif_loss: 0.0328 - learning_rate: 5.0000e-04
+Epoch 35/40
+213/213 - 28s - 132ms/step - frontiere_loss: 0.3412 - loss: 0.3582 - motif_loss: 0.0170 - val_frontiere_loss: 0.3661 - val_loss: 0.4028 - val_motif_loss: 0.0365 - learning_rate: 5.0000e-04
+Epoch 36/40
+213/213 - 28s - 133ms/step - frontiere_loss: 0.3392 - loss: 0.3556 - motif_loss: 0.0164 - val_frontiere_loss: 0.3692 - val_loss: 0.4062 - val_motif_loss: 0.0365 - learning_rate: 5.0000e-04
+Epoch 37/40
+213/213 - 28s - 130ms/step - frontiere_loss: 0.3392 - loss: 0.3555 - motif_loss: 0.0163 - val_frontiere_loss: 0.3700 - val_loss: 0.4079 - val_motif_loss: 0.0374 - learning_rate: 5.0000e-04
+Epoch 38/40
+213/213 - 28s - 131ms/step - frontiere_loss: 0.3404 - loss: 0.3578 - motif_loss: 0.0173 - val_frontiere_loss: 0.3674 - val_loss: 0.4064 - val_motif_loss: 0.0387 - learning_rate: 5.0000e-04
+Epoch 39/40
+213/213 - 29s - 134ms/step - frontiere_loss: 0.3370 - loss: 0.3525 - motif_loss: 0.0155 - val_frontiere_loss: 0.3750 - val_loss: 0.4158 - val_motif_loss: 0.0409 - learning_rate: 2.5000e-04
+Epoch 40/40
+213/213 - 28s - 132ms/step - frontiere_loss: 0.3309 - loss: 0.3442 - motif_loss: 0.0133 - val_frontiere_loss: 0.3802 - val_loss: 0.4215 - val_motif_loss: 0.0413 - learning_rate: 2.5000e-04
+
+Validation :
+  points bien étiquetés : 99.10 %
+     RIEN              98.85 %
+     PICKET            97.37 %
+     PLATEAU           99.54 %
+     DROITE            99.24 %
+     KIDDER            99.48 %
+     DEMI_GAUSSIENNE   98.48 %
+  séquence de zones exacte : 68.2 % des courbes
+     dont courbes avec 2 zones identiques qui se suivent : 71.8 % (939 courbes)
+  erreur sur les limites (séquences exactes) : médiane 3 ps, 90 % < 15 ps
+Modèle sauvegardé : C:\Users\sylva\Desktop\3a\Projetindus\optimisation_d_experiences_de_fusion_pour_l_energie\projet\cnn\modele\unet.keras
