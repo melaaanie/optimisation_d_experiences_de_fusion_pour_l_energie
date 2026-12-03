@@ -1,0 +1,20 @@
+[
+  {
+    "motif": "PLATEAU",
+    "t_debut": 1.0,
+    "t_fin": 4.0,
+    "p": 10.0
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 4.0,
+    "t_fin": 7.0,
+    "p": 40.0
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 7.0,
+    "t_fin": 8.5,
+    "p": 25.0
+  }
+]

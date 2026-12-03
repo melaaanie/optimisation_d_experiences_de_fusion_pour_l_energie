@@ -1,0 +1,17 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.09653,
+    "t_fin": 0.7045
+  },
+  {
+    "motif": "PLATEAU",
+    "t_debut": 2.4978,
+    "t_fin": 6.50592
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 6.50592,
+    "t_fin": 11.99669
+  }
+]

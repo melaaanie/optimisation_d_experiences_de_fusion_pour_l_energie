@@ -1,0 +1,24 @@
+{
+  "shot": "shot.dat",
+  "rmse_TW": 0.0106,
+  "r2": 1.0,
+  "lissage_ns": 0.0706,
+  "recette": [
+    {
+      "motif": "PICKET",
+      "t_debut": 0.0,
+      "t_fin": 0.40339,
+      "t_centre": 0.19972,
+      "p_max": 4.92879,
+      "fwhm": 0.20387,
+      "m": 2.10543
+    },
+    {
+      "motif": "DROITE",
+      "t_debut": 2.0102,
+      "t_fin": 10.00001,
+      "p_debut": 0.19156,
+      "p_fin": 150.0001
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "nb_courbes": 200,
+  "bruit": 0.0,
+  "graine": 2026,
+  "zones": {
+    "exacte": 191,
+    "zone manquée (2 zones fusionnées)": 1,
+    "zone en trop (1 zone coupée en 2)": 6,
+    "bon nombre de zones, mauvais motif": 2
+  },
+  "parametres": {
+    "DEMI_GAUSSIENNE.m (%)": {
+      "mediane": 0.053,
+      "p90": 0.217,
+      "n": 92
+    },
+    "DEMI_GAUSSIENNE.p_debut (%)": {
+      "mediane": 0.005,
+      "p90": 0.062,
+      "n": 92
+    },
+    "DEMI_GAUSSIENNE.p_fin (%)": {
+      "mediane": 0.005,
+      "p90": 0.029,
+      "n": 92
+    },
+    "DEMI_GAUSSIENNE.t_debut (ps)": {
+      "mediane": 0.614,
+      "p90": 2.216,
+      "n": 92
+    },
+    "DEMI_GAUSSIENNE.t_fin (ps)": {
+      "mediane": 0.09,
+      "p90": 1.129,
+      "n": 92
+    },
+    "DROITE.p_debut (%)": {
+      "mediane": 0.816,
+      "p90": 19.08,
+      "n": 149
+    },
+    "DROITE.p_fin (%)": {
+      "mediane": 0.244,
+      "p90": 1.934,
+      "n": 149
+    },
+    "DROITE.t_debut (ps)": {
+      "mediane": 10.768,
+      "p90": 15.951,
+      "n": 149
+    },
+    "DROITE.t_fin (ps)": {
+      "mediane": 3.026,
+      "p90": 16.187,
+      "n": 149
+    },
+    "KIDDER.p_debut (%)": {
+      "mediane": 0.106,
+      "p90": 2.619,
+      "n": 147
+    },
+    "KIDDER.p_fin (%)": {
+      "mediane": 0.224,
+      "p90": 2.371,
+      "n": 147
+    },
+    "KIDDER.t_debut (ps)": {
+      "mediane": 6.875,
+      "p90": 22.125,
+      "n": 147
+    },
+    "KIDDER.t_fin (ps)": {
+      "mediane": 0.979,
+      "p90": 4.271,
+      "n": 147
+    },
+    "PICKET.fwhm (%)": {
+      "mediane": 0.094,
+      "p90": 0.775,
+      "n": 176
+    },
+    "PICKET.m (%)": {
+      "mediane": 0.835,
+      "p90": 4.823,
+      "n": 176
+    },
+    "PICKET.p_max (%)": {
+      "mediane": 0.118,
+      "p90": 0.727,
+      "n": 176
+    },
+    "PICKET.t_centre (ps)": {
+      "mediane": 0.007,
+      "p90": 0.034,
+      "n": 176
+    },
+    "PICKET.t_debut (ps)": {
+      "mediane": 2.89,
+      "p90": 109.89,
+      "n": 176
+    },
+    "PICKET.t_fin (ps)": {
+      "mediane": 3.869,
+      "p90": 142.525,
+      "n": 176
+    },
+    "PLATEAU.p (%)": {
+      "mediane": 0.001,
+      "p90": 0.004,
+      "n": 319
+    },
+    "PLATEAU.t_debut (ps)": {
+      "mediane": 0.007,
+      "p90": 0.589,
+      "n": 319
+    },
+    "PLATEAU.t_fin (ps)": {
+      "mediane": 0.007,
+      "p90": 12.642,
+      "n": 319
+    }
+  },
+  "r2": {
+    "mediane": 0.9999987773827886,
+    "p10": 0.9999870700599104,
+    "min": 0.999911252770134
+  },
+  "rmse_pct": {
+    "mediane": 0.030957610052338984,
+    "p90": 0.10011098986776265,
+    "max": 0.2737341343368993
+  },
+  "pires_cas": [
+    {
+      "i": 194,
+      "erreur": "exacte",
+      "r2": 0.999911252770134,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 142,
+      "erreur": "exacte",
+      "r2": 0.9999138903671911,
+      "vrais": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 196,
+      "erreur": "exacte",
+      "r2": 0.9999145210201023,
+      "vrais": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "KIDDER",
+        "DROITE",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE"
+      ],
+      "trouves": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "KIDDER",
+        "DROITE",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE"
+      ]
+    },
+    {
+      "i": 43,
+      "erreur": "exacte",
+      "r2": 0.9999299263374894,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "DROITE",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "DROITE",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 37,
+      "erreur": "exacte",
+      "r2": 0.9999376444078211,
+      "vrais": [
+        "KIDDER",
+        "KIDDER",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "KIDDER",
+        "KIDDER",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 135,
+      "erreur": "exacte",
+      "r2": 0.9999391907821306,
+      "vrais": [
+        "DEMI_GAUSSIENNE",
+        "PLATEAU",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE",
+        "KIDDER"
+      ],
+      "trouves": [
+        "DEMI_GAUSSIENNE",
+        "PLATEAU",
+        "DEMI_GAUSSIENNE",
+        "DEMI_GAUSSIENNE",
+        "KIDDER"
+      ]
+    },
+    {
+      "i": 52,
+      "erreur": "exacte",
+      "r2": 0.9999569050301226,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 85,
+      "erreur": "exacte",
+      "r2": 0.9999586558055144,
+      "vrais": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "DROITE",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 53,
+      "erreur": "exacte",
+      "r2": 0.999959088182277,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    },
+    {
+      "i": 199,
+      "erreur": "exacte",
+      "r2": 0.9999663784661994,
+      "vrais": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ],
+      "trouves": [
+        "PICKET",
+        "PLATEAU",
+        "KIDDER",
+        "PLATEAU",
+        "PLATEAU"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "motif": "PICKET",
+    "t_debut": 0.0,
+    "t_fin": 0.4,
+    "t_centre": 0.2,
+    "p_max": 5.0,
+    "fwhm": 0.2,
+    "m": 2.0
+  },
+  {
+    "motif": "DROITE",
+    "t_debut": 2.0,
+    "t_fin": 10.0,
+    "p_debut": 0.0,
+    "p_fin": 150.0
+  }
+]
